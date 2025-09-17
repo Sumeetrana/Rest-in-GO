@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"log"
 )
 
@@ -11,8 +10,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	fmt.Printf("%+v\n", store)
-	// server := NewAPIServer(":3001", store)
+	server := NewAPIServer(":3001", store)
 
-	// server.Run()
+	server.Run()
 }

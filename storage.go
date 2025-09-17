@@ -34,3 +34,19 @@ func NewPostgresStore() (*PostgressStore, error) {
 	}, nil
 
 }
+
+func (s *PostgressStore) CreateAccount(*Account) error {
+	return nil
+}
+
+func (s *PostgressStore) DeleteAccount(id int) error {
+	return nil
+}
+
+func (s *PostgressStore) UpdateAccount(*Account) error {
+	return nil
+}
+
+func (s *PostgressStore) GetAccountByID(id int) (*Account, error) {
+	return nil, nil
+}
