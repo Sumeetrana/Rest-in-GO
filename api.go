@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
 
 	"github.com/gorilla/mux"
 )
@@ -84,9 +85,20 @@ func (s *APIServer) handleGetAccount(w http.ResponseWriter, _r *http.Request) er
 func (s *APIServer) handleGetAccountByID(w http.ResponseWriter, r *http.Request) error {
 	vars := mux.Vars(r)
 	id := vars["id"]
-	// db.get(id)
-	fmt.Println(id)
-	return WriteJSON(w, http.StatusOK, &Account{})
+
+	intId, err := strconv.Atoi(id)
+
+	if err != nil {
+		return fmt.Errorf("invalid id given %s", id)
+	}
+
+	account, err := s.store.GetAccountByID(intId)
+
+	if err != nil {
+		return err
+	}
+
+	return WriteJSON(w, http.StatusOK, account)
 }
 
 func (s *APIServer) handleCreateAccount(w http.ResponseWriter, r *http.Request) error {
