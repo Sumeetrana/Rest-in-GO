@@ -34,11 +34,13 @@ func makeHTTPHandleFunc(f apiFunc) http.HandlerFunc {
 
 type APIServer struct {
 	listenAddr string
+	store      Storage
 }
 
-func NewAPIServer(listerAddr string) *APIServer {
+func NewAPIServer(listerAddr string, store Storage) *APIServer {
 	return &APIServer{
 		listenAddr: listerAddr,
+		store:      store,
 	}
 }
 
