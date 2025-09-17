@@ -68,6 +68,12 @@ func (s *PostgressStore) CreateAccount(acc *Account) error {
 }
 
 func (s *PostgressStore) DeleteAccount(id int) error {
+	_, err := s.db.Query("DELETE FROM account WHERE id = $1", id)
+
+	if err != nil {
+		return err
+	}
+
 	return nil
 }
 

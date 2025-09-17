@@ -10,6 +10,12 @@ type CreateAccountRequest struct {
 	LastName  string `json:"lastName"`
 }
 
+type DeleteAccountRequest struct {
+	ID int `json:"id"`
+}
+
+
+
 type Account struct {
 	ID        int       `json:"id"`
 	FirstName string    `json:"firstName"`

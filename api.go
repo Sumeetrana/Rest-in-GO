@@ -117,7 +117,18 @@ func (s *APIServer) handleCreateAccount(w http.ResponseWriter, r *http.Request) 
 }
 
 func (s *APIServer) handleDeleteAccount(w http.ResponseWriter, r *http.Request) error {
-	return nil
+	deleteAccountReq := DeleteAccountRequest{}
+	if err := json.NewDecoder(r.Body).Decode(&deleteAccountReq); err != nil {
+		return err
+	}
+
+	err := s.store.DeleteAccount(deleteAccountReq.ID)
+
+	if err != nil {
+		return err
+	}
+
+	return WriteJSON(w, http.StatusOK, map[string]int{"deleted": deleteAccountReq.ID})
 }
 
 func (s *APIServer) handleTransfer(w http.ResponseWriter, r *http.Request) error {
