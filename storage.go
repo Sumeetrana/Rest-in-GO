@@ -35,6 +35,23 @@ func NewPostgresStore() (*PostgressStore, error) {
 
 }
 
+func (s *PostgressStore) Init() error {
+	return s.createAccountTable()
+}
+
+func (s *PostgressStore) createAccountTable() error {
+	query := `CREATE TABLE IF NOT EXISTS account (
+		id serial primary key,
+		first_name VARCHAR(50),
+		last_name VARCHAR(50),
+		number serial,
+		balance serial,
+		created_at timestamp
+	)`
+	_, err := s.db.Exec(query)
+	return err
+}
+
 func (s *PostgressStore) CreateAccount(*Account) error {
 	return nil
 }
