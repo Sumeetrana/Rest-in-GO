@@ -14,7 +14,10 @@ type DeleteAccountRequest struct {
 	ID int `json:"id"`
 }
 
-
+type TransferRequest struct {
+	ToAccount int `json:"toAccount"`
+	Amount    int `json:"amount"`
+}
 
 type Account struct {
 	ID        int       `json:"id"`
